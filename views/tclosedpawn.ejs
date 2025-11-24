@@ -17,6 +17,17 @@
         </button></a>
     </div>
     <div>
+         <%if(message){%>
+        <div class="illustrations">
+            <div class="illhead">
+                <img src="illustrations/undraw_empty_4zx0.svg" alt="">
+            </div>
+            <div class="illtail">
+                <h3>Looks like there’s nothing here right now.</h3>
+            </div>
+            
+        </div>
+        <%}else{%>
         <div class="tpdisplaym">
             <div class="acheadc">
                 <div class="addhs">
@@ -44,6 +55,7 @@
                         <div>
                             <h3>Details:</h3>
                         </div>
+                        <div class="bgtable">
                     <table>
                     <thead>
                         <tr> 
@@ -72,9 +84,10 @@
                     
                 </table>
                 </div>
+                </div>
             </div>
         </div>
-   
+   <%}%>
    
 </body>
 <script src="script.js"></script>

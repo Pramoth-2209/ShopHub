@@ -15,11 +15,12 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
         </button></a>
     </div>
+   
     <div class="aabody">
          <div class="achead">
             <H2>Add Customer</H2>
         </div>
-        <form action="/add" method="POST" enctype="multipart/form-data">
+        <form action="/add" method="POST" enctype="multipart/form-data" >
             <div class="abody">
                 
                     <div class="aleft">
@@ -45,7 +46,11 @@
                         </div>
                         <div class="fields">
                             <label for="customerphoto">Customer Photo<strong>*</strong></label>
-                            <input type="file" name="photo" id="customerphoto"  accept="image/*" required>
+                            <input type="file" name="photo" id="customerphoto" accept="image/*" capture="enviroment" required >
+                        </div>
+                        <div class="fields">
+                            <label for="customeraadhar">Aadhar No.<strong>*</strong></label>
+                            <input type="number" name="aadhar" id="customeraadhar" placeholder="Enter aadhar number" required>
                         </div>
                     </div>
                     <div class="aright">
@@ -57,13 +62,14 @@
                         
             </div>
             <div class="regibtn">
-                <button onclick="register()" id="regibtn" type="submit">Register</button>
                 <button type="reset" id="regibtn">Reset</button>
+                <button onclick="register()" id="regibtn" type="submit">Register</button>
+                
             </div> 
         </form>
     </div>
-    
             
 </body>
 <script src="script.js"></script>
+
 </html>

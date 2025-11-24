@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <div>
+    <div class="navs">
         <%-include('partials/navbar')%>
     </div>
     <div class="backbtn">
@@ -15,6 +15,7 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
         </button></a>
     </div>
+     <div class="acb">
     <form action="/addrecorddetails" method="post" enctype="multipart/form-data">
     <div class="aabody">
         <div class="achead">
@@ -29,20 +30,31 @@
                 </div>
                 <div class="fields">
                     <label for="ip">Product name</label>
-                    <input type="text" id="productName" name="productName" placeholder="Enter product name" required>
+                    <input type="text" id="productName" name="productName" placeholder="Enter product name"required>
                 </div>
                 <div class="fields">
-                    <label for="productType">Product type</label>
+                    <label id="ptl" for="productType">Product type</label>
                     <select name="productType" id="productType" required>
-                        <option value="">select product type</option>
+                        <option value="null">select product type</option>
                         <option value="gold">gold</option>
                         <option value="silver">silver</option>
                         <option value="diamond">diamond</option>
                     </select>
+                </div>  
+                 <div class="fields">
+                    <label for="" id="extrafileds">Product purity</label>
+                </div>  
+
+                <div class="fields">
+                    <label for="" id="extrafiled">Current rate</label>
                 </div>
                 <div class="fields">
-                    <label for="ipe">Product weight</label>
-                    <input type="text" id="productWeight" name="productWeight" placeholder="weight" required>
+                    <label for="ipe">Product gross weight</label>
+                    <input type="text" id="productgrossWeight" name="productgrossWeight" placeholder="gross weight" required>
+                </div>
+                <div class="fields">
+                    <label for="ipe">Product net weight</label>
+                    <input type="text" id="productnetWeight" name="productnetWeight" placeholder="weight" required>
                 </div>
                 <div class="fields">
                     <label for="ips">Estimated amount</label>
@@ -67,12 +79,15 @@
             </div>
             
         </div>
+        <br>
         <div class="regibtns">
-                <button onclick="sub()" id="regibtn">Add Record</button>
+            <button type="reset">reset</button>
+            <button onclick="recordvalidation()" id="regibtn">Add Record</button>
         </div>
         
     </div></form>
-    
+    </div>
 </body>
 <script src="/script.js"></script>
+
 </html>

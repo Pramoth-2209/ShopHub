@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="navs">
+        <%-include('partials/navbar')%>
+    </div>
+    <div class="backbtn">
+        <a href="/customerdetails/<%=customerid%>"><button>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        </button></a>
+    </div>
+     <div class="acb">
+    <form action="/editrecord/<%=customerid%>" method="post" enctype="multipart/form-data">
+    <div class="aabody">
+        <div class="achead">
+            <h2>Edit Record</h2>
+        </div>
+        <div class="abody">
+            
+            <div class="aleft">
+                 <div class="fields">
+                    <label for="ip">Prodct id </label>
+                    <input type="text" id="productId" name="productId" placeholder="product id" value="<%=productid%>" required readonly>
+                </div>
+                 <div class="fields">
+                    <label for="ip">Customer id </label>
+                    <input type="text" id="customerId" name="customerId" placeholder="customer id" value="<%=pdata[0].cid%>" required readonly>
+                </div>
+                <div class="fields">
+                    <label for="ip">Product name</label>
+                    <input type="text" id="productName" name="productName" placeholder="Enter product name" value="<%=pdata[0].product_name%>" required>
+                </div>
+                <div class="fields">
+                    <label id="ptl" for="productType">Product type</label>
+                    <select name="productType" id="productType" required> 
+                        <option value="null">select product type </option>                 
+                        <option value="gold"<%= pdata[0].product_type === "gold" ? 'selected':" " %>>gold</option>
+                        <option value="silver" <%= pdata[0].product_type === "silver" ? 'selected':" " %>>silver</option>
+                        <option value="diamond" <%= pdata[0].product_type === "diamond" ? 'selected':" " %>>diamond</option>
+                    </select>
+                </div>  
+                 <div class="fields">
+                    <label for="" id="extrafiledse">Product purity</label>
+                    <input type="text" name="editpurityvalue" id="" value="<%=pdata[0].product_purity%>">
+                </div>  
+
+                <div class="fields">
+                    <label for="" id="extrafilede">Rate</label>
+                    <input type="text" name="extrafilede" value="<%=pdata[0].current_rate%>">
+                </div>
+                <div class="fields">
+                    <label for="ipe">Product gross weight</label>
+                    <input type="text" id="productgrossWeight" name="productgrossWeight" placeholder="gross weight" value="<%=pdata[0].product_gross_weight%>" required>
+                </div>
+                <div class="fields">
+                    <label for="ipe">Product net weight</label>
+                    <input type="text" id="productnetWeight" name="productnetWeight" placeholder="weight" value="<%=pdata[0].product_net_weight%>" required>
+                </div>
+                <div class="fields">
+                    <label for="ips">Estimated amount</label>
+                    <input type="text" id="estimatedAmount" name="estimatedAmount" placeholder="Enter loan amount" value="<%=pdata[0].estimated_amount%>" required>
+                </div>
+                <div class="fields">
+                    <label for="ips">Loan amount</label>
+                    <input type="text" id="loanAmount" name="loanAmount" placeholder="Enter loan amount" value="<%=pdata[0].loan_amount%>" required>
+                </div>
+                <div class="fields">
+                    <label for="ipp">Interest rate</label>
+                    <input type="text" id="intrestRate" name="intrestRate" placeholder="Enter interest rate" value="<%=pdata[0].interest_rate%>" required>
+                </div>
+                <div class="fields">
+                    <label for="ipd">Due date</label>
+                    <input type="date" name="dueDate" id="dueDate" placeholder="Enter due date" value="<%=pdata[0].due_date%>" required>
+                </div>
+                 <div class="fields">
+                    <label for="ipd">Product photo</label>
+                    <input type="file" name="productPhoto"  id="productPhoto" accept="image/*" placeholder="Enter due date">
+                </div>
+            </div>
+            
+        </div>
+        <br>
+        <div class="regibtns">
+            <button type="reset">reset</button>
+            <button id="regibtn">Edit Record</button>
+        </div>
+        
+    </div></form>
+    </div>
+    <script src="/script.js"></script>
+</body>
+</html>
