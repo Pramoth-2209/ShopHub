@@ -66,6 +66,7 @@ function register(){
 
 }
 
+
 function cpvalidation(){
     let a=document.getElementById("cpproductId").value;
     let b=document.getElementById("cploanamount").value;

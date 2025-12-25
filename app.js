@@ -121,10 +121,10 @@ app.get("/dashboard", async (req, res) => {
         const months = days.getDate();
         const ccc = months;
         
-        db.query('select(select count(*) from customers) as total,(select count(*) from producttable where product_status="closed")as cls,(select count(*) from producttable where product_status="auctioned")as auc,(select count(*) from producttable where product_status=?)as ap,(select sum(loan_amount)from producttable where product_status="open" )as la', [a], async (err, results) => {
+        db.query('select(select count(*) from customers) as total,(select count(*) from loan where loan_status="closed")as cls,(select count(*) from loan where loan_status="auctioned")as auc,(select count(*) from loan where loan_status=?)as ap,(select sum(loan_amount)from loan where loan_status="open" )as la', [a], async (err, results) => {
             if (err) return res.status(500).json({error: err.message});
            
-            db.query('select * from producttable where product_status="open" and day(product_opened_date)=?', [ccc], async (err2, results2) => {
+            db.query('select * from loan where loan_status="open" and day(loan_opened_at)=?', [ccc], async (err2, results2) => {
                 if (err2) return res.status(500).json({error: err2.message});
 
                 db.query(`select * from goldrate ORDER BY date DESC LIMIT 1;`,async(err3,result3)=>{
@@ -303,12 +303,12 @@ app.post("/edit/:id",upload.single('photo'),(req,res)=>{
 app.get("/totalpawn",(req,res)=>{
   
     if(req.session.name){
-    db.query(`select *,(select count(*) from producttable where product_status='open')as ap,(select count(*) from producttable where product_type='gold' and product_status='open')as gold,(select count(*) from producttable where product_type='silver' and product_status='open')as silver,(select count(*) from producttable where product_type='diamond' and product_status='open')as diamond from producttable where product_status='open'`,(err,results)=>{
+    db.query(`select *,(select count(*) from producttable where product_status='open')as ap,(select count(*) from producttable where product_type='gold' and product_status='open')as gold,(select count(*) from producttable where product_type='silver' and product_status='open')as silver,(select count(*) from producttable where product_type='diamond' and product_status='open')as diamond from loan where loan_status='open'`,(err,results)=>{
         if(err){
             res.send('error')
         }
         if(!results||results.length===0){
-            res.render('totalpawn',{message:"null",closed:[],cls:null,name:req.session.name})
+            res.render('totalpawn',{message:"null",op:null,opens:[],name:req.session.name})
         }
         res.render('totalpawn',{opens:results,op:results[0],message:null,name:req.session.name})
     })}
@@ -377,25 +377,26 @@ app.get("/totalcustomer",(req,res)=>{
 app.get("/customerdetails/:id",(req,res)=>{
     if(req.session.name){
     const cids=req.params.id
-    db.query('select * from customers left join  producttable on customers.id = producttable.cid where customers.id=?',[cids],(err,results)=>{
+    db.query('select * from customers left join  loan on customers.id = loan.customer_id where customers.id=?',[cids],(err,results)=>{
         if(err) throw err;
-        db.query(`select *,(select count(*) from producttable where product_status="open" and cid=?)as copen,
-            (select count(*)from producttable where product_status="closed" and cid=?)as closed,
-            (select count(*)from producttable where product_status="auctioned" and cid=?)as acution,
-            (select count(*) from producttable where product_type="silver" and product_status="open" and cid=?)as csilver, 
-            (select count(*) from producttable where product_type="diamond" and product_status="open" and cid=?)as cdiamond, 
-            (select count(*) from producttable where product_type="gold" and product_status="open" and cid=?)as cgold, 
-            (select count(*) from producttable where product_type="silver" and product_status="closed" and cid=?)as clsilver, 
-            (select count(*) from producttable where product_type="diamond" and product_status="closed" and cid=?)as cldiamond, 
-            (select count(*) from producttable where product_type="gold" and product_status="closed" and cid=?)as clgold,
-            (select count(*) from producttable where product_type="silver" and product_status="auctioned" and cid=?)as asilver, 
-            (select count(*) from producttable where product_type="diamond" and product_status="auctioned" and cid=?)as adiamond, 
-            (select count(*) from producttable where product_type="gold" and product_status="auctioned" and cid=?)as agold
-            from producttable where cid=?`,[cids,cids,cids,cids,cids,cids,cids,cids,cids,cids,cids,cids,cids],(err2,results2)=>{
+        db.query(`select *,(select count(*) from producttable where product_status="open" and l_id=?)as copen,
+            (select count(*)from producttable where product_status="closed" and l_id=?)as closed,
+            (select count(*)from producttable where product_status="auctioned" and l_id=?)as acution,
+            (select count(*) from producttable where product_type="silver" and product_status="open" and l_id=?)as csilver, 
+            (select count(*) from producttable where product_type="diamond" and product_status="open" and l_id=?)as cdiamond, 
+            (select count(*) from producttable where product_type="gold" and product_status="open" and l_id=?)as cgold, 
+            (select count(*) from producttable where product_type="silver" and product_status="closed" and l_id=?)as clsilver, 
+            (select count(*) from producttable where product_type="diamond" and product_status="closed" and l_id=?)as cldiamond, 
+            (select count(*) from producttable where product_type="gold" and product_status="closed" and l_id=?)as clgold,
+            (select count(*) from producttable where product_type="silver" and product_status="auctioned" and l_id=?)as asilver, 
+            (select count(*) from producttable where product_type="diamond" and product_status="auctioned" and l_id=?)as adiamond, 
+            (select count(*) from producttable where product_type="gold" and product_status="auctioned" and l_id=?)as agold
+            from loan where customer_id=?`,[cids,cids,cids,cids,cids,cids,cids,cids,cids,cids,cids,cids,cids],(err2,results2)=>{
             if(err2) throw err2;
             if(!results2||results2.length===0){
                 return res.render("customerdetails",{products:results[0],lpro:[],cdetails:null,cdet:"no data",name:req.session.name})
             }
+            console.log(results2);
             res.render('customerdetails',{products:results[0],lpro:results,cdetails:results2[0],cdet:null,name:req.session.name})
         })
             
@@ -406,6 +407,38 @@ app.get("/customerdetails/:id",(req,res)=>{
     }
 })
 
+
+// app.get("/customerdetails/:id",(req,res)=>{
+//     if(req.session.name){
+//     const cids=req.params.id
+//     db.query('select * from customers left join  producttable on customers.id = producttable.cid where customers.id=?',[cids],(err,results)=>{
+//         if(err) throw err;
+//         db.query(`select *,(select count(*) from producttable where product_status="open" and cid=?)as copen,
+//             (select count(*)from producttable where product_status="closed" and cid=?)as closed,
+//             (select count(*)from producttable where product_status="auctioned" and cid=?)as acution,
+//             (select count(*) from producttable where product_type="silver" and product_status="open" and cid=?)as csilver, 
+//             (select count(*) from producttable where product_type="diamond" and product_status="open" and cid=?)as cdiamond, 
+//             (select count(*) from producttable where product_type="gold" and product_status="open" and cid=?)as cgold, 
+//             (select count(*) from producttable where product_type="silver" and product_status="closed" and cid=?)as clsilver, 
+//             (select count(*) from producttable where product_type="diamond" and product_status="closed" and cid=?)as cldiamond, 
+//             (select count(*) from producttable where product_type="gold" and product_status="closed" and cid=?)as clgold,
+//             (select count(*) from producttable where product_type="silver" and product_status="auctioned" and cid=?)as asilver, 
+//             (select count(*) from producttable where product_type="diamond" and product_status="auctioned" and cid=?)as adiamond, 
+//             (select count(*) from producttable where product_type="gold" and product_status="auctioned" and cid=?)as agold
+//             from producttable where cid=?`,[cids,cids,cids,cids,cids,cids,cids,cids,cids,cids,cids,cids,cids],(err2,results2)=>{
+//             if(err2) throw err2;
+//             if(!results2||results2.length===0){
+//                 return res.render("customerdetails",{products:results[0],lpro:[],cdetails:null,cdet:"no data",name:req.session.name})
+//             }
+//             res.render('customerdetails',{products:results[0],lpro:results,cdetails:results2[0],cdet:null,name:req.session.name})
+//         })
+            
+//     })
+//     }
+//     else{
+//         res.render('login')
+//     }
+// })
 
 
 app.get('/history',(req,res)=>{
@@ -433,10 +466,163 @@ app.get('/history',(req,res)=>{
 
 
 
+// console.log(indexcide,pids);
+// app.post('/printdata',(req,res)=>{
+//     const it=req.body;
+//     let lengths=it.items.length;
+//     const {items}=req.body;
+//     const {cidarr}=req.body;
+//     console.log(items,"it is items");
+//     console.log("it is cid",cidarr);
 
+//     let indexcide=cidarr.filter((_,index)=>{
+//         return index%2!==0 && index<=9;
+//     })
+//     console.log(indexcide);
+    
+//     for(let i=0;i<lengths;i++){
+    
+//         db.query( `select * from customers where id=?`,[indexcide[1]],(err,result)=>{
+//         if(err)throw err;
+//         db.query(`select * from producttable where product_id=?`,[items[i]],(err2,result2)=>{
+//             if(err2)throw err2;
+//             db.query(`select * from duetable where pro_id=?`,[items[i]],(err3,result3)=>{
+//                 if(err3)throw err3;
+//                 console.log(result,result2,result3);
+//                  res.render("print")
+//             }) 
+//             })
+//     })
+//     }
+//     }
+   
+    
+// )
+// Add 'async' here so we can use 'await'
 app.get("/print",(req,res)=>{
-    res.render("print")
+    res.render("print");
 })
+// app.post('/printdata', async (req, res) => {
+//     try {
+//         const { items, cidarr } = req.body;
+//         let lengths = items.length;
+
+//         let indexcide = cidarr.filter((_, index) => index % 2 !== 0 && index <= 9);
+        
+//         // This array will hold the combined data for all products
+//         let allReceiptData = [];
+
+//         // We use a for...of loop with await to ensure queries finish in order
+//         for (let i = 0; i < lengths; i++) {
+//             // We use db.promise() if using mysql2, or wrap it in a Promise
+//             const [customer] = await db.promise().query(`select * from customers where id=?`, [indexcide[1]]);
+//             const [product] = await db.promise().query(`select * from producttable where product_id=?`, [items[i]]);
+//             const [due] = await db.promise().query(`select * from duetable where pro_id=?`, [items[i]]);
+
+//             allReceiptData.push({
+//                 customer: customer[0],
+//                 product: product[0],
+//                 due: due[0]
+//             });
+//         }
+
+//         // NOW we send the response ONLY ONCE, outside the loop
+//         console.log(allReceiptData)
+//         console.log("All data collected. Rendering page...");
+//         res.render("print");
+
+//     } catch (error) {
+//         console.error(error);
+//         if (!res.headersSent) {
+//             res.status(500).send("Database Error");
+//         }
+//     }
+// });
+
+app.get('/printdata', async (req, res) => {
+    try {
+        const items = req.query.items.split(",").map(Number);
+        const cidarr = req.query.cidarr.split(",");
+
+        let indexcide = cidarr.filter((_, index) => index % 2 !== 0);
+
+        let allReceiptData = [];
+
+        for (let i = 0; i < items.length; i++) {
+            const [customer] = await db.promise().query(
+                `SELECT * FROM customers WHERE id=?`,
+                [indexcide[1]]
+            );
+            const [product] = await db.promise().query(
+                `SELECT * FROM producttable WHERE product_id=?`,
+                [items[i]]
+            );
+            const [due] = await db.promise().query(
+                `SELECT * FROM duetable WHERE pro_id=?`,
+                [items[i]]
+            );
+
+            allReceiptData.push({
+                customer: customer[0],
+                product: product[0],
+                due: due[0]
+            });
+        }
+
+        res.render("print", { receipts:allReceiptData[0],details:allReceiptData,date:new Date() });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Error loading receipt");
+    }
+});
+
+app.get("/addloan/:cid",(req,res)=>{
+    const cid=req.params.cid;
+    console.log(cid);
+    if(req.session.name){
+    res.render("addloan",{name:req.session.name,cid:cid});
+    }
+else{
+    res.render("login")
+ }  
+})
+
+app.post("/addloan",(req,res)=>{
+    const{customerId,loan_amount,intrest_rate,dueDate}=req.body;
+    console.log(customerId,loan_amount,intrest_rate,dueDate);
+    db.query(`insert into loan(customer_id,loan_amount,intrest_rate,due_date) values(?,?,?,?)`,[customerId,loan_amount,intrest_rate,dueDate],(err,result)=>{
+        if(err){
+            res.redirect("/addloan/"+customerId+"?msg=err");
+        };
+        res.redirect("/addloan/"+customerId+"?msg=success");
+    })
+})
+
+
+
+
+// app.get("/print/:prod_id/:cust_id",(req,res)=>{
+//     let pid=req.params.prod_id;
+//     let cid=req.params.cust_id;
+//     console.log(pid);
+//     console.log(cid);
+//     db.query( `select * from customers where id=?`,[cid],(err,result)=>{
+//         if(err)throw err;
+//         db.query(`select * from producttable where product_id=?`,[pid],(err2,result2)=>{
+//             if(err2)throw err2;
+//             db.query(`select * from duetable where pro_id=?`,[pid],(err3,result3)=>{
+//                 if(err3)throw err3;
+//                 // console.log(result,result2,result3);
+//                  res.render("print",{cd:result[0]})
+//             }) 
+//         })
+//     })
+//         // res.render("print",{cd:result})
+
+    
+
+// })
 
 app.get('/acounts',(req,res)=>{
 if(req.session.name){
@@ -445,13 +631,13 @@ const days = new Date();
 const months = days.getMonth();
 const ccc = months + 1;
 
-    db.query(`select * from producttable where month(product_opened_date)=?`,[ccc],(err,results)=>{
+    db.query(`select * from loan where month(loan_opened_at)=?`,[ccc],(err,results)=>{
         if(err) throw err;
         db.query(`select *from duetable where month(payment_date)=? `,[ccc],(err2,results2)=>{
             if(err2) throw err2;
             db.query(`select sum(due_amount_paid)as ggg from duetable where month(payment_date)=?`,[ccc],(err3,results3)=>{
                 if(err3) throw err3;
-                db.query(`select sum(loan_amount)as ggg from producttable where month(product_opened_date)=?`,[ccc],(err4,results4)=>{
+                db.query(`select sum(loan_amount)as ggg from loan where month(loan_opened_at)=?`,[ccc],(err4,results4)=>{
                     if(err4)throw err4;
                     res.render("acounts",{bb:results4[0],bbb:results3[0],df:results2,dfs:results,name:req.session.name,message:null});
                 })
@@ -473,13 +659,13 @@ app.post("/filter",(req,res)=>{
     if(req.session.name){
     const{filterdate,filtermonth,filteryear}=req.body;
 if(filterdate){
-    db.query(`select * from producttable where day(product_opened_date)=?`,[filterdate],(err,results)=>{
+    db.query(`select * from loan where day(loan_opened_at)=?`,[filterdate],(err,results)=>{
         if(err) throw err;
         db.query(`select *from duetable where day(payment_date)=? `,[filterdate],(err2,results2)=>{
             if(err2) throw err2;
             db.query(`select sum(due_amount_paid)as ggg from duetable where day(payment_date)=?`,[filterdate],(err3,results3)=>{
                 if(err3) throw err3;
-                db.query(`select sum(loan_amount)as ggg from producttable where day(product_opened_date)=?`,[filterdate],(err4,results4)=>{
+                db.query(`select sum(loan_amount)as ggg from loan where day(loan_opened_at)=?`,[filterdate],(err4,results4)=>{
                     if(err4)throw err4;
                     res.render("acounts",{bb:results4[0],bbb:results3[0],df:results2,dfs:results,name:req.session.name,message:null});
                 })
@@ -634,15 +820,20 @@ app.post("/editrecord/:id",upload.single('productPhoto'),(req,res)=>{
 app.get('/productdetails/:id',(req,res)=>{
     if(req.session.name){
     const cids=req.params.id;
-    db.query(`select*from producttable left join duetable on producttable.product_id = duetable.pro_id left join closepawn on producttable.product_id = closepawn.prod_id where product_id=?`,[cids],(err,results)=>{
+    db.query(`select * from producttable where L_id=?`,[cids],(err,result)=>{
         if(err)throw err;
-        res.render('productdetails',{pds:results[0],due:results,name:req.session.name})
+
+        if(result.length==0 || !result){
+            return res.render("productdetails",{message:"no data availabel",result:null,name:req.session.name,lid:cids})
+        }
+       return res.render("productdetails",{message:null,result:result,name:req.session.name,lid:cids})
     })
 }
 else{
     res.render("login")
 }
 })
+
 
 
 app.get("/addintrest/:id",(req,res)=>{
@@ -683,6 +874,12 @@ app.post('/clspawn',(req,res)=>{
         return res.send("error inserting"); 
         }
         db.query("update producttable set product_status=? where product_id=?",[cpstatus,cpproductId],(err2,results2)=>{
+            if(err2){
+               console.error("Update error:", err2); 
+            return res.send("error updating");    
+            }
+        })
+        db.query("update loan set loan_status=? where loan_id=?",[cpstatus,cpproductId],(err2,results2)=>{
             if(err2){
                console.error("Update error:", err2); 
             return res.send("error updating");    
@@ -792,6 +989,16 @@ app.get('/logout',(req,res)=>{
 })
 
 
+
+
+
+// d
+
+     //      console.log(items[i]);
+    //      db.query(`select * from producttable where product_id=?`,[items[i]],(err,resutls)=>{
+    //         if(err)throw err;
+    //         console.log(resutls);
+    //  })
 
 app.use((req,res)=>{
     res.render("vp")

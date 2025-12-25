@@ -93,7 +93,7 @@
         
         <div class="dbodytails">
             <div class="dates">
-                <h4 id="datetime"> </h4>
+                <h4 id="datetime"></h4>
             </div>
             <div class="pbutton">
                 <a href="/editcustomerdetails/<%=products.id%>">
@@ -105,20 +105,41 @@
                                 <p>edit profile</p>
                             </div>
                         </div></button></a>
-                <a href="/addrecord/<%=products.id%>">
+                <a href="/addloan/<%=products.id%>">
                 <button>
                     <div class="addpwan">
                         <div class="pawns">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-icon lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
                         </div>
                         <div>
-                            <p>Add New Record</p>
+                            <p>Add New Loan</p>
                         </div> 
                     </div>
                 </button>
                 </a>
                             
             </div>
+            <div>
+                
+            </div>
+            <div>
+              
+                <button onclick="bulkprint()">
+                   
+                    <div class="addpwan">
+                        <div class="pawns">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-icon lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                        </div>
+                        <div>
+                            <p>Recipt</p>
+                            <p id="resultprint">0</p>
+                        </div> 
+                    </div>
+                  
+                </button>
+                
+            </div>
+            
         </div>
     </div> 
 </div>
@@ -213,53 +234,37 @@
         <table>
             <thead>
                 <tr>
-                    <th>Product id</th>
-                    <th>Product name</th>
-                    <th>Prodcut type</th>
-                    <th>Prodcut purity</th>
-                    <th>rate then</th>
-                    <th>Pawn Date</th>
-                    <th>gross weight</th>
-                    <th>net weight</th>
-                    <th>Estimated amount</th>
+                    <th>Loan id</th>
+                    <th>Customer id</th>
+                    <th>No.of.products</th>
                     <th>Loan amount</th>
                     <th>Intrest rate</th>
-                    <th>Due date</th>
-                    <th>Status</th>
-                    <th>Details</th>
+                    <th>due date</th>
+                    <th>opened at</th>
+                    <th>status</th>
+                    <th>view</th>
                     <th>edit</th>
                 </tr>
             </thead>
             <%for(var i=0;i< lpro.length;i++){%>
             <tbody>
+                
                 <tr>
-                    
-                    <td><%=lpro[i].product_id%></td>
-                    <td><%=lpro[i].product_name%></td>
-                    <td><%=lpro[i].product_type%></td>
-                    <%if(lpro[i].product_type=="gold"){%>
-                        <td><%=lpro[i].product_purity%> K</td>
-                    <%}else if(lpro[i].product_type=="silver"){%>
-                        <td><%=lpro[i].product_purity%> %</td>
+                    <td><%=lpro[i].loan_id%></td>
+                    <td><%=lpro[i].customer_id%></td>
+                    <td>55</td>
+                    <td><%=lpro[i].loan_amount%></td>
+                    <td><%=lpro[i].intrest_rate%></td>
+                    <td><%=lpro[i].due_date%></td>
+                    <td><%=new Date(lpro[i].loan_opened_at).toDateString()%>
+                    <%if(lpro[i].loan_status=="open"){%>
+                    <td id="status"><%=lpro[i].loan_status%></td>
+                    <%}else if(lpro[i].loan_status=="auctioned"){%>
+                        <td id="astatus"><%=lpro[i].loan_status%></td>
                     <%}else{%>
-                        <td><%=lpro[i].product_purity%> </td>
+                        <td id="cstatus"><%=lpro[i].loan_status%></td>
                     <%}%>
-                    <td><%=lpro[i].current_rate%></td>
-                    <td><%=new Date(lpro[i].product_opened_date).toDateString()%>
-                    <td><%=lpro[i].product_gross_weight%>g</td>
-                    <td><%=lpro[i].product_net_weight%>g</td>
-                    <td>₹.<%=lpro[i].estimated_amount%></td>
-                    <td>₹.<%=lpro[i].loan_amount%></td>
-                    <td><%=lpro[i].interest_rate%></td>
-                    <td><%=new Date(lpro[i].due_date).toDateString()%></td> 
-                    <%if(lpro[i].product_status=="open"){%>
-                    <td id="status"><%=lpro[i].product_status%></td>
-                    <%}else if(lpro[i].product_status=="auctioned"){%>
-                        <td id="astatus"><%=lpro[i].product_status%></td>
-                    <%}else{%>
-                        <td id="cstatus"><%=lpro[i].product_status%></td>
-                    <%}%>
-                    <td><a href="/productdetails/<%=lpro[i].product_id%>">view</a></td>
+                    <td><a href="/productdetails/<%=lpro[i].loan_id%>">view</a></td>
                     <td><a href="/editrecord/<%=lpro[i].cid%>/<%=lpro[i].product_id%>/">edit</a></td>
                    
                 </tr> 
@@ -278,4 +283,59 @@
         
 </body>
 <script src="/script.js"></script>
+<script>
+    let arrlen=5
+    let printarr=[]
+    let cidarr=[]
+    function calc(v){
+    if(v.checked){
+        if(!printarr.includes(v.value)){
+            printarr.push(v.value);
+        }
+    } else {
+        printarr = printarr.filter(item => item !== v.value);
+    }
+    printarr.forEach((v,i)=>{
+        // console.log(v,i);
+    })
+    let aa=String(printarr).split(",")
+    cidarr=aa;
+    // console.log(printarr,"it s athe array");
+    document.getElementById("resultprint").innerText=printarr.length;
+}
+//     function bulkprint(){
+//          console.log("btn clicked")
+//          let numarr=printarr.map((i)=>parseInt(i,10));
+//          console.log("it is map:",numarr)
+        
+//         if(numarr.length>5 && cidarr.length>5){
+//             alert("only 5 items can be printed in a recipt");
+//         }
+//         else if(numarr.length==0 && cidarr.length==0){
+//             alert("no product selected to print recipt");
+//         }else{
+//    fetch('/printdata',{method:'post',
+//         headers:{
+//             'Content-Type':'application/json'
+//         },
+//         body:JSON.stringify({items:numarr,cidarr:cidarr})
+//    })
+//    .then(response=>response.json()).then(data=>{console.log("sucess:",data)})
+//    }
+// }  
+
+function bulkprint() {
+    let numarr = printarr.map(i => parseInt(i, 10));
+
+    if (numarr.length > 5) {
+        alert("only 5 items can be printed in a receipt");
+    } else if (numarr.length === 0) {
+        alert("no product selected to print receipt");
+    } else {
+        // Redirect instead of fetch
+        window.location.href = "/printdata?items=" + numarr.join(",") + "&cidarr=" + cidarr.join(",");
+    }
+}
+
+</script>
 </html>

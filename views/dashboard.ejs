@@ -149,7 +149,12 @@
                                 </h3>
                             </div>
                             <div id="value">
-                                <h1 id="numla"><%=formatNumbers(total.la)%></h1>
+                                <%if(message){%>
+                                    <h1>0</h1>
+                                <%}else{%>
+                                <h1><%=formatNumbers(total.la)%></h1>
+                                <%}%>
+                                <h1 id="numla"></h1>
                                 <div id="titledb">
                                     <h3>Amount Lent</h3>
                                 </div>

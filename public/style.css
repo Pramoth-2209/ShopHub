@@ -344,7 +344,7 @@ button svg:hover{
     /* background-color: palegoldenrod; */
     display: grid;
     width:auto;
-    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    /* grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); */
 }
 .ncard{
     background-color: rgba(255, 255, 255, 0.947);
@@ -358,6 +358,11 @@ button svg:hover{
     position: relative;
     transition: 0.2s ease-in-out;
 }
+/* #checkbox{
+    pointer-events: none;
+    opacity: 0.6;
+    cursor: not-allowed;
+} */
 .ncard:hover{
     transform: scale(1.05);
 }  
@@ -972,6 +977,21 @@ button svg:hover{
     gap: 25px;
     grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
 }
+
+@media (max-width: 768px) {
+    .abody {
+        flex-direction: column;
+    }
+
+    .aleft, .aright {
+        width: 100%;
+    }
+
+    .regibtn button {
+        width: 40%;
+    }
+}
+
 .aright{
     margin-top: 25px;
     margin-bottom: 25px;
@@ -979,6 +999,27 @@ button svg:hover{
 .acleft{
     
 }
+
+@media (max-width: 768px) {
+    .acleft {
+        width: 100%;
+    }
+
+    .cfields {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cfields input, .cfields select {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .regibtns button {
+        width: 100%;
+    }
+}
+
 .cfields{
     display: flex;
     align-items: baseline;
@@ -1027,6 +1068,21 @@ button svg:hover{
     height: 50px;
     /* background-color: palegoldenrod; */
 }
+
+@media (max-width: 768px) {
+    .acb .aabody .aleft {
+        grid-template-columns: 1fr;
+    }
+
+    .acb .aabody .fields {
+        height: auto;
+    }
+
+    .regibtns button {
+        width: 48%;
+    }
+}
+
 .aabody .fields{
     width: 100%;
     display: grid;
@@ -1240,14 +1296,37 @@ strong{
 
     
 }
-
+.apbtn{
+    /* background-color: palegoldenrod; */
+    width: 95%;
+    margin: 10px auto;
+    display: flex;
+    align-items: end;
+    justify-content: end;
+    margin-bottom: 20px;
+ 
+}
+.apbtn button{
+    border-radius: 10px;
+    background-color: rgb(59, 59, 59);
+    color: white;
+    cursor: pointer;
+}
+.cdheads{
+    display: flex;
+    align-items: end;
+    width: 92%;
+    margin: 10px auto;
+    background-color: palegoldenrod;
+    height: 150px;
+}
 #extrafileds{
     /* background-color:palegoldenrod; */
     padding: 0;
     height: fit-content;
 }
 .bgtable{
-    background-color: palegreen;
+    /* background-color: palegreen; */
     margin:20px auto;
     width:98%;
     overflow-x: auto;
@@ -1258,6 +1337,13 @@ strong{
     width: 98%;
     margin: 10px auto;
 }
+
+@media (max-width: 768px) {
+    .dtable {
+        grid-template-columns: 1fr;
+    }
+}
+
 .tpdisplays table{
     background-color: white;
     width:100%;
@@ -1814,6 +1900,52 @@ details{
     gap: 20px;
     width: 100%;
 }
+
+@media (max-width: 768px) {
+    .cdleft {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .innerdiv {
+        grid-template-columns: 1fr;
+    }
+
+    .dbodytails {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .pbutton {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .cdhead {
+        padding: 15px;
+    }
+
+    .cphoto img {
+        height: 100px;
+        width: 100px;
+    }
+
+    .dbodytails {
+        height: auto;
+        padding-bottom: 20px;
+    }
+
+    .pbutton {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+.bgtable {
+    overflow-x: auto;
+}
+
 
 .dbodytails button{
     width:fit-content;

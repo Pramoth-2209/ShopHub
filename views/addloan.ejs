@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="navs">
+        <%-include('partials/navbar')%>
+    </div>
+    <div class="backbtn">
+        <a href="/customerdetails/<%=cid%>"><button>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        </button></a>
+    </div>
+     <div class="acb">
+    <form action="/addloan" method="post">
+    <div class="aabody">
+        <div class="achead">
+            <h2>ADD LOAN</h2>
+        </div>
+        <div class="abody">
+            
+            <div class="aleft">
+                 <div class="fields">
+                    <label for="ip">Customer id </label>
+                    <input type="text" id="customerId" name="customerId" placeholder="customer id" value="<%=cid%>" required readonly>
+                </div>
+                <div class="fields">
+                    <label for="ipe">Loan amount</label>
+                    <input type="number" id="loanamount" name="loan_amount" placeholder="loan amount" required>
+                </div>
+                <div class="fields">
+                    <label for="ipe">Intrest rate</label>
+                    <input type="number" id="intrest_rate" name="intrest_rate" placeholder="weight" required>
+                </div>
+                <div class="fields">
+                    <label for="ipd">Due date</label>
+                    <input type="date" name="dueDate" id="dueDate" placeholder="Enter due date" required>
+                </div>
+            </div>
+            
+        </div>
+        <br>
+        <div class="regibtns">
+            <button type="reset">reset</button>
+            <button id="regibtn">Create Loan</button>
+        </div>
+        
+    </div></form>
+    </div>
+</body>
+<script src="script.js"></script>
+<script>
+    const almsg=new URLSearchParams(window.location.search);
+    const msg=almsg.get("msg");
+    if(msg=="success"){
+        alert("data added success fully")
+    }
+    if(msg=="er"){
+        alert("failed to add data")
+    }
+</script>
+</html>

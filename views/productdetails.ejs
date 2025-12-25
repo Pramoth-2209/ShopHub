@@ -11,15 +11,34 @@
         <%-include('partials/navbar')%>
     </div>
      <div class="backbtn">
-        <a href="/customerdetails/<%=pds.cid%>"><button>
+        <a href="/customerdetails"><button>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
         </button></a>
     </div>
+  
+        <div class="apbtn">
+             <a href="/addrecord/<%=lid%>">
+                <button>
+                    <div class="addpwan">
+                        <div class="pawns">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-icon lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                        </div>
+                        <div>
+                            <p>Add New Loan</p>
+                        </div> 
+                    </div>
+                </button>
+                </a>
+                
+            </div>
+       <%if(message){%>
+            <p>no found</p>
+        <%}else{%>
    <div class=" pdpage">
     <div >
         <div class="pdhead">
             <div class="pimage">
-                <img src="<%=pds.product_image%>" alt="">
+                <img src="" alt="">
             </div>
             <div class="ipdetails">
                 
@@ -28,176 +47,16 @@
                         <div class="hed">
                         <h3>Product Detail</h3>
                         </div>
-                         <div class="but">
-                         
-                            </div>   
+                          
                     </div>
                        
-                    <div class="pinfos">
-                        <div>
-                            <div id="ipinfos">
-                                <label for="">Product id</label>
-                                <p>: <%=pds.product_id%></p>
-                            </div>
-                            <div id="ipinfos">
-                                <label for="">Product name</label>
-                                <p>: <%=pds.product_name%></p>
-                            </div>
-                            <div id="ipinfos">
-                                <label for="">Pawned date</label>
-                                <p>: <%=new Date(pds.product_opened_date).toDateString()%></p>
-                            </div>
-                            <div id="ipinfos">
-                                <label for="">Product type</label>
-                                <p>: <%=pds.product_type%></p>
-                            </div>
-                            <div id="ipinfos">
-                                <label for="">Product purity</label>
-                                <p>: <%=pds.product_purity%></p>
-                            </div>
-                            <div id="ipinfos">
-                                <label for="">at rate</label>
-                                <p>: <%=pds.current_rate%></p>
-                            </div>
-                            <div id="ipinfos">
-                                <label for="">gross weight</label>
-                                <p>: <%=pds.product_gross_weight%> g</p>
-                            </div>
-                            
-                            <div id="ipinfos">
-                                <label for="">net weight</label>
-                                <p>: <%=pds.product_net_weight%> g</p>
-                            </div>
-                        </div>
-                        <div>
-                            
-                        
-                            <div id="ipinfos">
-                                <label for="">Estimated amount</label>
-                                <p>: ₹.<%=pds.estimated_amount%></p>
-                            </div>
-                            <div id="ipinfos">
-                                <label for="">Loan amount</label>
-                                <p>: ₹.<%=pds.loan_amount%></p>
-                            </div>
-                            <div id="ipinfos">
-                                <label for="">Intrest rate</label>
-                                <p>: <%=pds.interest_rate%> %</p>
-                            </div>
-                            <div id="ipinfos">
-                                <label for="">Due date</label>
-                                <p>: <%=new Date(pds.due_date).toDateString()%></p>
-                            </div>
-                             <div id="ipinfos">
-                                <label for="">Product Status</label>
-                                <%if(pds.product_status==="open"){%>
-                                    <p id="statusip">: <%=pds.product_status%> </p>
-                                <%}else if(pds.product_status==="auctioned"){%>
-                                    <p id="astatusip">: <%=pds.product_status%> </p>
-                                <%}else{%>
-                                    <p id="cstatusip">: <%=pds.product_status%></p>
-                                <%}%>
-
-                            </div>
-                            <% let sts=pds.product_status%>
-                            <%if(sts=="closed"){%>
-                                <div id="ipinfos">  <!-- idskm -->
-                                    <label for="">product closed at</label>
-                                    <p id="cstatusip" class="pca"> : <%=new Date(pds.close_date).toDateString()%> </p>
-                                </div>
-                                <div id="ipinfos"> <!-- idskm -->
-                                <label for="">Amount paid by</label>
-                                <p id="cstatusip" class="pca"> : <%=pds.cname%> </p>
-                                </div>
-                                <%}else if(sts=="auctioned"){%>
-                            <div class="idsk">
-                                 <div id="ipinfos"><!-- idskm -->
-                                    <label for="">auctioned at</label>
-                                    <p class="pca" id="astatusip">: <%=new Date(pds.close_date).toDateString()%></p>
-                                </div>
-                            </div><%}%>
-                        </div>
-                    </div>
-                    <div class="intrest">
-                        <% let st=pds.product_status%>
-                        <% if(st=="open"){%>
-                        <a href="/addintrest/<%=pds.product_id%>"><button>
-                                <div class="addpwan">
-                                    <div class="pawns">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-plus-icon lucide-circle-plus"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
-                                    </div>
-                                    <div>
-                                        <p>Add Intrest</p>
-                                    </div> 
-                                </div>
-                            </button></a>
-
-                        <a href="/closepawn/<%=pds.product_id%>"><button>
-                                <div class="addpwan">
-                                    <div class="pawns">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-x-icon lucide-circle-x"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
-                                    </div>
-                                    <div>
-                                        <p>Close Pawn</p>
-                                    </div> 
-                                </div>
-                            </button></a>  
-                        <%}%>
-                        
-                        <div class="but">
-                        <a href="/print"><button>
-                                <div class="addpwan">
-                                    <div class="pawns">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-receipt-indian-rupee-icon lucide-receipt-indian-rupee"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M12 17.5 8 15h1a4 4 0 0 0 0-8"/><path d="M8 11h8"/></svg>
-                                    </div>
-                                    <div>
-                                        <p>Receipt</p>
-                                    </div> 
-                                </div>
-                            </button></a>  
-                            </div>   
-                    </div>
-                    </div>
+               
                 </div>
             </div>
         </div>
-        <div class="tpdisplaym">
-        <div class="tborder">
-        <div class="">
-                <h3>Intrest Details</h3>
-        </div>
-        <div class="">
-        <div class="bgtable">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Due id</th>
-                        <th>Product id</th>
-                        <th>Date of payment</th>
-                        <th>Amount paid</th>
-                        <th>payment mode</th>
-                        <th>Paid by</th>
-                    </tr>
-                </thead>
-                <%for(var i=0;i< due.length;i++){%>
-                <tbody>
-                    <tr>
-                        <td><%=due[i].due_id%></td>
-                        <td><%=due[i].product_id%></td>
-                        <td><%=new Date(due[i].payment_date).toDateString()%></td>
-                        <td><%=due[i].due_amount_paid%></td>
-                        <td><%=due[i].mode%></td>
-                        <td><%=due[i].name%></td>
-                    </tr>
-                </tbody>
-                <%}%>
-            </table>
-            </div>
-        </div>
-        </div>
-        </div>
     </div>
   </div>
+  <%}%>
 </body>
 <script src="/script.js"></script>
 </html>
